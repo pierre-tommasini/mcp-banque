@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+config/fuite.toml
+.claude/worktrees/
+.claude/settings.local.json
+.superpowers/
+secrets/
+*.pem
+.mcp-banque/
+statements/
+*.pdf

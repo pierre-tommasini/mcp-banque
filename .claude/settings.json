@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/.env)",
+      "Edit(/.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/OneDrive/**)",
+      "Edit(~/OneDrive/**)",
+      "Read(/secrets/**)",
+      "Read(/**/*.pem)",
+      "Read(/.mcp-banque/**)"
+    ]
+  }
+}

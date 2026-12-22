@@ -1,0 +1,10 @@
+# Example of profile.toml, with fictitious values. The real file lives in a profile folder,
+# outside any git repository and any synchronised folder, beside the private key.
+environment = "sandbox"           # or "production"
+application_id = "00000000-0000-4000-8000-000000000000"
+private_key = "<name>.pem"        # a bare file name, in this folder
+redirect_url = "https://localhost/callback"   # read by the session command only
+
+# [statements]                    # optional
+# directory = "<absolute path of the statements folder>"
+# synchronised = false            # true: accept a synchronised folder; production only

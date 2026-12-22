@@ -1,0 +1,47 @@
+[project]
+name = "mcp-banque"
+version = "0.3.0"
+description = "Read-only MCP server for European bank accounts, careful never to say \"not found\" on an incomplete search."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2,<3",
+    "httpx2>=2.10",
+    "pyjwt[crypto]>=2.10",
+    "pdfplumber>=0.11",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+mcp-banque = "mcp_banque.__main__:main"
+mcp-banque-session = "mcp_banque_session.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_banque", "src/mcp_banque_session"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "pre-commit>=4.0",
+    "reportlab>=4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src", "scripts", "tests"]
+addopts = '-m "not sandbox"'
+markers = ["sandbox: needs the aggregator sandbox, a filled .env and an open session"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

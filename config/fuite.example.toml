@@ -1,0 +1,17 @@
+# Personal patterns of the leak check (scripts/controle_fuite.py).
+#
+# Copy this file to config/fuite.toml (ignored by git) and replace the fictional
+# patterns below with your own: name, accounts, bank, machine name, personal folders...
+# The check prints the file and the label of a match, never the value.
+#
+# Each [[pattern]] has a label (printed), a regex (Python syntax; single quotes avoid
+# escaping backslashes) and an optional ignore_case (default false).
+
+[[pattern]]
+label = "prénom ou nom du propriétaire"
+regex = 'zorglub|bulgroz'
+ignore_case = true
+
+[[pattern]]
+label = "banque du propriétaire"
+regex = '\bBQX\b'
